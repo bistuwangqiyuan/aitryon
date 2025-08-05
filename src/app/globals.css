@@ -1,60 +1,50 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@plugin "tw-animate-css";
-
-@theme {
-  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  
-  /* Colors in OKLCH */
-  --color-background: oklch(98.5% 0.01 250);
-  --color-foreground: oklch(10% 0.01 250);
-  --color-card: oklch(97% 0.01 250);
-  --color-card-foreground: oklch(10% 0.01 250);
-  --color-popover: oklch(97% 0.01 250);
-  --color-popover-foreground: oklch(10% 0.01 250);
-  --color-primary: oklch(65% 0.25 275);
-  --color-primary-foreground: oklch(98% 0.01 250);
-  --color-secondary: oklch(93% 0.03 250);
-  --color-secondary-foreground: oklch(10% 0.01 250);
-  --color-muted: oklch(93% 0.03 250);
-  --color-muted-foreground: oklch(45% 0.03 250);
-  --color-accent: oklch(93% 0.03 250);
-  --color-accent-foreground: oklch(10% 0.01 250);
-  --color-destructive: oklch(60% 0.25 30);
-  --color-destructive-foreground: oklch(98% 0.01 250);
-  --color-border: oklch(88% 0.02 250);
-  --color-input: oklch(88% 0.02 250);
-  --color-ring: oklch(65% 0.25 275);
-  
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, oklch(70% 0.25 260), oklch(65% 0.25 280));
-  --gradient-secondary: linear-gradient(135deg, oklch(75% 0.20 250), oklch(70% 0.20 270));
-  
-  /* Radius */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 262.1 83.3% 57.8%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 84% 4.9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 262.1 83.3% 57.8%;
   --radius: 0.5rem;
-  
-  /* Dark mode colors */
-  &.dark {
-    --color-background: oklch(10% 0.01 250);
-    --color-foreground: oklch(98% 0.01 250);
-    --color-card: oklch(10% 0.01 250);
-    --color-card-foreground: oklch(98% 0.01 250);
-    --color-popover: oklch(10% 0.01 250);
-    --color-popover-foreground: oklch(98% 0.01 250);
-    --color-primary: oklch(70% 0.25 275);
-    --color-primary-foreground: oklch(10% 0.01 250);
-    --color-secondary: oklch(20% 0.03 250);
-    --color-secondary-foreground: oklch(98% 0.01 250);
-    --color-muted: oklch(20% 0.03 250);
-    --color-muted-foreground: oklch(65% 0.03 250);
-    --color-accent: oklch(20% 0.03 250);
-    --color-accent-foreground: oklch(98% 0.01 250);
-    --color-destructive: oklch(60% 0.25 30);
-    --color-destructive-foreground: oklch(98% 0.01 250);
-    --color-border: oklch(20% 0.02 250);
-    --color-input: oklch(20% 0.02 250);
-    --color-ring: oklch(70% 0.25 275);
-  }
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 262.1 83.3% 57.8%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 262.1 83.3% 57.8%;
 }
 
 @layer base {
@@ -63,15 +53,15 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-family-sans);
   }
 }
 
-/* Utility classes */
-.gradient-primary {
-  background: var(--gradient-primary);
-}
-
-.gradient-secondary {
-  background: var(--gradient-secondary);
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(262.1 83.3% 45%));
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--muted)));
+  }
 }
