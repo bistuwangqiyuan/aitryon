@@ -2,6 +2,7 @@
 
 import React, { useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
+import Image from 'next/image'
 import { Upload, X, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -106,10 +107,11 @@ export function ImageUploader({
         
         {preview ? (
           <div className="relative w-full h-full">
-            <img
+            <Image
               src={preview}
               alt={type === 'person' ? '人物照片' : '服装图片'}
-              className="w-full h-full object-contain rounded-lg"
+              fill
+              className="object-contain rounded-lg"
             />
             {!isUploading && (
               <Button
