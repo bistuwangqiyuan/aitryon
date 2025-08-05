@@ -2,16 +2,14 @@ import NextAuth from "next-auth"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/db/prisma"
 import Credentials from "next-auth/providers/credentials"
-import type { NextAuthOptions } from "next-auth"
 
-export const authOptions: NextAuthOptions = {
+export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: {
     strategy: "jwt",
   },
   pages: {
     signIn: "/login",
-    signUp: "/register",
   },
   providers: [
     Credentials({
@@ -29,7 +27,7 @@ export const authOptions: NextAuthOptions = {
         // In production, you should validate password properly
         const user = await prisma.user.findUnique({
           where: {
-            email: credentials.email,
+            email: credentials.email as string,
           },
         })
 
@@ -37,8 +35,8 @@ export const authOptions: NextAuthOptions = {
           // Create user for demo
           const newUser = await prisma.user.create({
             data: {
-              email: credentials.email,
-              name: credentials.email.split('@')[0],
+              email: credentials.email as string,
+              name: (credentials.email as string).split('@')[0],
             },
           })
           return {
@@ -91,7 +89,6 @@ export const authOptions: NextAuthOptions = {
       }
     },
   },
-}
+})
 
-export const handler = NextAuth(authOptions)
-export { handler as GET, handler as POST }
+export const { GET, POST } = handlers

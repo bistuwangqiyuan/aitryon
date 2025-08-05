@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { auth } from '@/lib/auth'
 import { tryOnClient } from '@/lib/api/alibaba-cloud'
 import { getTryOnSession, updateTryOnSession } from '@/lib/db/utils'
 import { handleAPIError } from '@/lib/errors'
@@ -11,7 +10,7 @@ export async function GET(
 ) {
   try {
     // Check authentication
-    const session = await getServerSession(authOptions)
+    const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: '请先登录' },
