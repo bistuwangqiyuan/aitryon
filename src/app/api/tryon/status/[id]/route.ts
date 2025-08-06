@@ -4,6 +4,8 @@ import { tryOnClient } from '@/lib/api/alibaba-cloud'
 import { getTryOnSession, updateTryOnSession } from '@/lib/db/utils'
 import { handleAPIError } from '@/lib/errors'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }

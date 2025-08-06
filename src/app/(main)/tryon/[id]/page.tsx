@@ -45,7 +45,7 @@ export default function TryOnResultPage() {
   }, [params.id])
 
   const handleDownload = async () => {
-    if (!status.resultUrl) return
+    if (!status.resultUrl || typeof window === 'undefined') return
 
     try {
       const response = await fetch(status.resultUrl)
@@ -64,7 +64,7 @@ export default function TryOnResultPage() {
   }
 
   const handleShare = () => {
-    if (navigator.share && status.resultUrl) {
+    if (typeof window !== 'undefined' && navigator.share && status.resultUrl) {
       navigator.share({
         title: 'AI试衣效果',
         text: '看看我的AI试衣效果！',

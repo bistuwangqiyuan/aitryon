@@ -6,6 +6,8 @@ import { createTryOnSession, updateTryOnSession } from '@/lib/db/utils'
 import { handleAPIError } from '@/lib/errors'
 import { put } from '@vercel/blob'
 
+export const dynamic = 'force-dynamic'
+
 export async function POST(request: NextRequest) {
   try {
     // Check authentication

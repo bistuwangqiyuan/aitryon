@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { ImageUploader } from '@/components/tryon/ImageUploader'
@@ -15,8 +15,13 @@ export default function TryOnPage() {
   const [garmentFile, setGarmentFile] = useState<File | null>(null)
   const [isProcessing, setIsProcessing] = useState(false)
 
+  useEffect(() => {
+    if (session === null) {
+      router.push('/login')
+    }
+  }, [session, router])
+
   if (!session) {
-    router.push('/login')
     return null
   }
 

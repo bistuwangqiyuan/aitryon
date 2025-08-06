@@ -78,7 +78,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
       if (!dbUser) {
         if (user) {
-          token.id = user?.id
+          token.id = user?.id as string
         }
         return token
       }

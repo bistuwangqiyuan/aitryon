@@ -58,6 +58,8 @@ export default function GalleryPage() {
   }
 
   const handleDownload = async (imageUrl: string, id: string) => {
+    if (typeof window === 'undefined') return
+    
     try {
       const response = await fetch(imageUrl)
       const blob = await response.blob()
